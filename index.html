@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedTrack - Medication Management Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .blue-bg {
+            background: #1e40af;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md z-50 transition-all duration-300 py-4 shadow-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="text-2xl font-bold text-blue-600">MedTrack</div>
+                <div class="hidden lg:flex ml-12 space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Home</a>
+                    <a href="#how-it-works" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">How It Works</a>
+                    <a href="#features" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Features</a>
+                    <a href="#pharmacy" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">For Pharmacies</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Pricing</a>
+                    <a href="#contact" class="text-gray-700 hover:text-blue-600 font-medium transition-colors">Contact</a>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="hidden md:block text-blue-600 hover:text-blue-700 font-medium">Login</button>
+                <button class="bg-blue-600 text-white px-6 py-2.5 rounded-xl hover:bg-blue-700 transition-all shadow-md font-medium">Get Started</button>
+                <button class="lg:hidden text-gray-700">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 blue-bg text-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-16 lg:mb-0">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">Your Medications, Managed With Precision.</h1>
+                    <p class="text-xl text-blue-100 mb-8 max-w-2xl">MedTrack helps patients track medications with smart reminders while allowing pharmacies to monitor progress and provide personalized care through our secure platform.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-white text-blue-700 px-8 py-4 rounded-xl hover:bg-blue-50 transition-colors font-bold text-lg shadow-lg">Create Account</button>
+                        <button class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl hover:bg-white/10 transition-colors font-bold text-lg">See Demo</button>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 relative">
+                    <div class="relative z-10">
+                        <!-- Dashboard Mockup -->
+                        <div class="bg-white rounded-2xl shadow-2xl p-6 max-w-md mx-auto transform rotate-3">
+                            <div class="flex justify-between items-center mb-6">
+                                <div class="text-gray-800 font-bold text-lg">Medication Dashboard</div>
+                                <div class="flex space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="bg-blue-50 p-4 rounded-xl">
+                                    <div class="flex justify-between mb-2">
+                                        <div class="font-medium text-blue-800">Lisinopril</div>
+                                        <div class="text-sm text-blue-600">10mg</div>
+                                    </div>
+                                    <div class="text-sm text-blue-700">Take 1 tablet daily in the morning</div>
+                                    <div class="mt-2 flex items-center text-sm">
+                                        <i class="fas fa-clock text-blue-500 mr-1"></i>
+                                        <span class="text-blue-600">Next dose: Today, 8:00 AM</span>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-xl">
+                                    <div class="flex justify-between mb-2">
+                                        <div class="font-medium text-blue-800">Metformin</div>
+                                        <div class="text-sm text-blue-600">500mg</div>
+                                    </div>
+                                    <div class="text-sm text-blue-700">Take 1 tablet twice daily with meals</div>
+                                    <div class="mt-2 flex items-center text-sm">
+                                        <i class="fas fa-check-circle text-green-500 mr-1"></i>
+                                        <span class="text-green-600">Taken: Today, 8:30 AM</span>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-xl">
+                                    <div class="flex justify-between mb-2">
+                                        <div class="font-medium text-blue-800">Atorvastatin</div>
+                                        <div class="text-sm text-blue-600">20mg</div>
+                                    </div>
+                                    <div class="text-sm text-blue-700">Take 1 tablet daily at bedtime</div>
+                                    <div class="mt-2 flex items-center text-sm">
+                                        <i class="fas fa-exclamation-triangle text-amber-500 mr-1"></i>
+                                        <span class="text-amber-600">Refill needed in 3 days</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 flex justify-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                    <i class="fas fa-bell"></i>
+                                </div>
+                                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Mobile Mockup -->
+                        <div class="bg-white rounded-3xl shadow-2xl p-4 w-48 absolute -bottom-10 -right-10 transform -rotate-6 border-8 border-gray-800">
+                            <div class="bg-gray-800 h-6 rounded-t-lg mb-2 flex justify-center items-center">
+                                <div class="w-16 h-1 bg-gray-600 rounded-full"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="h-3 bg-blue-200 rounded w-full"></div>
+                                <div class="h-3 bg-blue-200 rounded w-3/4"></div>
+                                <div class="h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white text-sm">
+                                    <i class="fas fa-pills mr-1"></i>
+                                    <span>Medications</span>
+                                </div>
+                                <div class="h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-sm">
+                                    <i class="fas fa-history mr-1"></i>
+                                    <span>History</span>
+                                </div>
+                                <div class="h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-sm">
+                                    <i class="fas fa-comment-medical mr-1"></i>
+                                    <span>Chat</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 h-1 bg-gray-300 rounded-full"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Icons -->
+                    <div class="absolute -top-10 -left-10 w-20 h-20 bg-white/20 rounded-full flex items-center justify-center animate-float">
+                        <i class="fas fa-pills text-white text-2xl"></i>
+                    </div>
+                    <div class="absolute top-1/2 -right-5 w-16 h-16 bg-white/20 rounded-full flex items-center justify-center animate-float" style="animation-delay: 1s;">
+                        <i class="fas fa-chart-line text-white text-xl"></i>
+                    </div>
+                    <div class="absolute bottom-20 -left-5 w-12 h-12 bg-white/20 rounded-full flex items-center justify-center animate-float" style="animation-delay: 2s;">
+                        <i class="fas fa-comment-medical text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">How MedTrack Works</h2>
+                <p class="text-xl text-gray-600">Three simple steps to better medication management and improved health outcomes</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Step 1 -->
+                <div class="bg-blue-50 p-8 rounded-2xl card-hover border border-blue-100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl mr-4">1</div>
+                        <h3 class="text-2xl font-bold text-gray-900">Create Account & Connect Pharmacy</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Sign up in seconds and automatically find your nearest pharmacy or manually select your preferred location.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mr-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">Pharmacy Locator</div>
+                                <div class="text-sm text-gray-500">Find nearby participating pharmacies</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="bg-blue-50 p-8 rounded-2xl card-hover border border-blue-100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl mr-4">2</div>
+                        <h3 class="text-2xl font-bold text-gray-900">Track Medications & Set Reminders</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Add your medications, set custom schedules, and receive smart reminders that adapt to your routine.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mr-3">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">Smart Reminders</div>
+                                <div class="text-sm text-gray-500">Customizable alerts for each medication</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="bg-blue-50 p-8 rounded-2xl card-hover border border-blue-100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold text-xl mr-4">3</div>
+                        <h3 class="text-2xl font-bold text-gray-900">Chat With Pharmacists</h3>
+                    </div>
+                    <p class="text-gray-600 mb-6">Get answers to medication questions, report side effects, and request refills through secure real-time chat.</p>
+                    <div class="bg-white p-4 rounded-xl shadow-sm">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 mr-3">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div>
+                                <div class="font-medium">Pharmacy Chat</div>
+                                <div class="text-sm text-gray-500">Secure messaging with healthcare professionals</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Powerful Features for Patients & Pharmacies</h2>
+                <p class="text-xl text-gray-600">Everything you need for comprehensive medication management and improved health outcomes</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-comments text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Real-Time Chat</h3>
+                    <p class="text-gray-600">Instant secure messaging with pharmacists for medication questions and advice.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-bell text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Smart Refill Reminders</h3>
+                    <p class="text-gray-600">Automated alerts when prescriptions are running low with one-tap refill requests.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-clock text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Automated Scheduling</h3>
+                    <p class="text-gray-600">Custom medication schedules with intelligent reminders that adapt to your routine.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-tachometer-alt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Pharmacy Dashboard</h3>
+                    <p class="text-gray-600">Comprehensive view of patient medications, adherence, and communication history.</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-chart-bar text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Patient Analytics</h3>
+                    <p class="text-gray-600">Track medication adherence and health outcomes with detailed reports and insights.</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-exclamation-triangle text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Interaction Detection</h3>
+                    <p class="text-gray-600">Advanced algorithms flag potential drug interactions and contraindications.</p>
+                </div>
+                
+                <!-- Feature 7 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-sync-alt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Multi-Device Sync</h3>
+                    <p class="text-gray-600">Seamlessly access your medication data across all your devices in real-time.</p>
+                </div>
+                
+                <!-- Feature 8 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm card-hover border border-gray-100">
+                    <div class="w-14 h-14 rounded-xl bg-blue-600 flex items-center justify-center text-white mb-4">
+                        <i class="fas fa-shield-alt text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Secure Health Records</h3>
+                    <p class="text-gray-600">HIPAA-compliant cloud storage for all your medication and health information.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharmacy Dashboard Section -->
+    <section id="pharmacy" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-2/5 mb-12 lg:mb-0">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Powerful Tools for Modern Pharmacies</h2>
+                    <p class="text-xl text-gray-600 mb-8">Streamline your workflow, improve patient outcomes, and grow your business with MedTrack's comprehensive pharmacy platform.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white mr-4 mt-1">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">New Users Connected</h3>
+                                <p class="text-gray-600">Easily onboard patients and connect them to their medication profiles.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white mr-4 mt-1">
+                                <i class="fas fa-pills"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Medication Status</h3>
+                                <p class="text-gray-600">Monitor adherence, refill needs, and prescription updates in real-time.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white mr-4 mt-1">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Chat Queue</h3>
+                                <p class="text-gray-600">Manage patient inquiries efficiently with prioritized messaging.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center text-white mr-4 mt-1">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-900 mb-1">Analytics & Reports</h3>
+                                <p class="text-gray-600">Gain insights into pharmacy performance and patient outcomes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-3/5 flex justify-center">
+                    <div class="bg-gray-800 rounded-2xl shadow-2xl p-6 max-w-2xl w-full">
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="text-white font-bold text-xl">Pharmacy Dashboard</div>
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-gray-700 rounded-xl p-4">
+                                <div class="text-gray-400 text-sm mb-1">Today's Refills</div>
+                                <div class="text-white text-2xl font-bold">24</div>
+                                <div class="text-green-500 text-sm mt-1">+12% from yesterday</div>
+                            </div>
+                            <div class="bg-gray-700 rounded-xl p-4">
+                                <div class="text-gray-400 text-sm mb-1">Active Patients</div>
+                                <div class="text-white text-2xl font-bold">1,842</div>
+                                <div class="text-green-500 text-sm mt-1">+8% this month</div>
+                            </div>
+                            <div class="bg-gray-700 rounded-xl p-4">
+                                <div class="text-gray-400 text-sm mb-1">Adherence Rate</div>
+                                <div class="text-white text-2xl font-bold">94%</div>
+                                <div class="text-green-500 text-sm mt-1">+5% from last quarter</div>
+                            </div>
+                            <div class="bg-gray-700 rounded-xl p-4">
+                                <div class="text-gray-400 text-sm mb-1">Pending Messages</div>
+                                <div class="text-white text-2xl font-bold">8</div>
+                                <div class="text-amber-500 text-sm mt-1">3 require urgent response</div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-700 rounded-xl p-4 mb-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="text-white font-medium">Recent Patient Messages</div>
+                                <div class="text-blue-400 text-sm">View All</div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center p-3 bg-gray-600 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white mr-3 text-sm">
+                                            SJ
+                                        </div>
+                                        <div>
+                                            <div class="text-white font-medium">Sarah Johnson</div>
+                                            <div class="text-gray-400 text-sm">Question about Lisinopril side effects</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs bg-amber-500 text-white px-2 py-1 rounded">New</div>
+                                </div>
+                                
+                                <div class="flex justify-between items-center p-3 bg-gray-600 rounded-lg">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center text-white mr-3 text-sm">
+                                            RC
+                                        </div>
+                                        <div>
+                                            <div class="text-white font-medium">Robert Chen</div>
+                                            <div class="text-gray-400 text-sm">Requesting Metformin refill</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-xs bg-green-500 text-white px-2 py-1 rounded">Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-700 rounded-xl p-4">
+                            <div class="flex justify-between items-center mb-3">
+                                <div class="text-white font-medium">Medication Adherence</div>
+                                <div class="text-blue-400 text-sm">Last 30 days</div>
+                            </div>
+                            <div class="h-2 bg-gray-600 rounded-full mb-1">
+                                <div class="h-2 bg-green-500 rounded-full w-11/12"></div>
+                            </div>
+                            <div class="flex justify-between text-sm">
+                                <div class="text-gray-400">Overall adherence</div>
+                                <div class="text-white">92%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-blue-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Trusted by Patients & Pharmacists</h2>
+                <p class="text-xl text-gray-600">See what our users are saying about their experience with MedTrack</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl font-bold mr-4">
+                            MJ
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">Michael Johnson</div>
+                            <div class="text-gray-600">Patient with Type 2 Diabetes</div>
+                            <div class="text-yellow-500 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"MedTrack has completely transformed how I manage my medications. The reminders are so helpful, and being able to chat directly with my pharmacist has saved me multiple trips to the pharmacy. My A1C levels have never been better!"</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl font-bold mr-4">
+                            SC
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">Sarah Chen, RPh</div>
+                            <div class="text-gray-600">Pharmacy Manager</div>
+                            <div class="text-yellow-500 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Implementing MedTrack in our pharmacy has been a game-changer. We're able to provide more personalized care, our refill process is streamlined, and patient adherence has improved significantly. It's the future of pharmacy care."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm card-hover">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 text-2xl font-bold mr-4">
+                            DR
+                        </div>
+                        <div>
+                            <div class="font-bold text-gray-900">David Rodriguez</div>
+                            <div class="text-gray-600">Caregiver</div>
+                            <div class="text-yellow-500 mt-1">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"As a caregiver for my elderly mother, MedTrack has been invaluable. I can track all her medications, get reminders for refills, and quickly message her pharmacy with questions. It gives me peace of mind knowing she's taking her medications correctly."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+   
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-600">Get answers to common questions about MedTrack</p>
+            </div>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>Is MedTrack secure and HIPAA compliant?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">Yes, MedTrack is fully HIPAA compliant and uses enterprise-grade security measures to protect your health information. All data is encrypted in transit and at rest, and we undergo regular security audits to ensure the highest level of protection for your sensitive health data.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>How does MedTrack connect with my pharmacy?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">MedTrack partners with thousands of pharmacies across the country. When you sign up, you can search for your pharmacy and connect directly through our secure platform. If your pharmacy isn't yet partnered with us, you can still use MedTrack for medication tracking and we'll help facilitate the connection.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>Can I use MedTrack for multiple family members?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">Yes, with our Pro plan you can manage medications for multiple family members from a single account. This is especially helpful for caregivers who need to track medications for children, elderly parents, or other dependents. Each person has their own medication profile while you maintain oversight from your main account.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>What happens if I miss a medication dose?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">If you miss a dose, MedTrack will send you a notification reminding you to take your medication. For certain medications, we'll also provide guidance on whether to take the missed dose or wait for the next scheduled dose. You can also use our chat feature to quickly message your pharmacist for specific advice about missed doses.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>How does the pharmacy chat feature work?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">Our pharmacy chat allows you to send secure messages directly to your pharmacy team. You can ask questions about your medications, report side effects, request refills, or get general health advice. Pharmacists typically respond within a few hours during business hours, with urgent queries prioritized. It's a convenient way to get professional advice without visiting the pharmacy.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 6 -->
+                <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                    <button class="faq-toggle w-full text-left p-6 font-medium text-lg flex justify-between items-center">
+                        <span>Can I import my existing medication list?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 pb-6 hidden">
+                        <p class="text-gray-600">Yes, MedTrack offers several ways to import your medication list. You can manually enter medications, use our barcode scanner to quickly add prescriptions, or connect with your pharmacy to automatically import your current medications. For users with complex medication regimens, we also offer a concierge onboarding service to help ensure all your medications are accurately recorded.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-20 blue-bg text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Transform Your Medication Management?</h2>
+            <p class="text-xl text-blue-100 max-w-2xl mx-auto mb-10">Join thousands of patients and pharmacists who are using MedTrack to simplify medication management and improve health outcomes.</p>
+            <button class="bg-white text-blue-600 px-10 py-4 rounded-xl hover:bg-blue-50 transition-colors font-bold text-lg shadow-lg">Create Your Free Account</button>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold mb-4 text-blue-400">MedTrack</div>
+                    <p class="text-gray-400 mb-6">Simplifying medication management for patients and pharmacies with our secure, intuitive platform.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Product</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">For Patients</a></li>
+                        <li><a href="#pharmacy" class="hover:text-white transition-colors">For Pharmacies</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Company</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="font-semibold text-lg mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 MedTrack. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ toggle functionality
+        document.querySelectorAll('.faq-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                // Toggle current FAQ
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+                
+                // Close other FAQs
+                document.querySelectorAll('.faq-toggle').forEach(otherButton => {
+                    if (otherButton !== button) {
+                        otherButton.nextElementSibling.classList.add('hidden');
+                        otherButton.querySelector('i').classList.remove('rotate-180');
+                    }
+                });
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white', 'shadow-md');
+                nav.classList.remove('bg-white/90');
+            } else {
+                nav.classList.remove('bg-white', 'shadow-md');
+                nav.classList.add('bg-white/90');
+            }
+        });
+    </script>
+</body>
+</html>
